@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">iROLL چاپ کوپن</string>
+    <string name="title">چاپ کوپن</string>
+    <string name="hint_enter_code">کد کوپن را وارد کنید و «چاپ کوپن» را بزنید.</string>
+    <string name="code_hint">کد کوپن، مثلاً IR-AB12-CD34</string>
+    <string name="mobile_hint">شماره موبایل مشتری</string>
+    <string name="print">چاپ کوپن</string>
+    <string name="printing">در حال چاپ…</string>
+</resources>

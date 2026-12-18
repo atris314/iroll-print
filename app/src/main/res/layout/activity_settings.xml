@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="تنظیمات دستگاه"
+            android:textColor="@color/navy"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="0dp"
+                android:text="آدرس سرور" />
+
+            <EditText
+                android:id="@+id/inputServer"
+                style="@style/Input"
+                android:hint="https://example.com"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:textDirection="ltr" />
+
+            <TextView
+                style="@style/Label"
+                android:text="توکن دستگاه (از پنل › دستگاه‌های چاپ کوپن)" />
+
+            <EditText
+                android:id="@+id/inputToken"
+                style="@style/Input"
+                android:hint="irp_…"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions"
+                android:textDirection="ltr"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnTestServer"
+                style="@style/ButtonLight"
+                android:text="تست اتصال سرور" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="0dp"
+                android:text="اتصال پرینتر" />
+
+            <Spinner
+                android:id="@+id/spinConn"
+                android:layout_width="match_parent"
+                android:layout_height="52dp" />
+
+            <TextView
+                style="@style/Label"
+                android:text="پورت سریال (خالی = پیدا کردن خودکار)" />
+
+            <EditText
+                android:id="@+id/inputPort"
+                style="@style/Input"
+                android:hint="/dev/ttyS1"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions"
+                android:textDirection="ltr" />
+
+            <TextView
+                android:id="@+id/txtPorts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/muted"
+                android:textDirection="ltr"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/Label"
+                android:text="سرعت پورت سریال (baud)" />
+
+            <Spinner
+                android:id="@+id/spinBaud"
+                android:layout_width="match_parent"
+                android:layout_height="52dp" />
+
+            <TextView
+                style="@style/Label"
+                android:text="عرض رول کاغذ" />
+
+            <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radio80"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="۸۰ میلی‌متر" />
+
+                <RadioButton
+                    android:id="@+id/radio58"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="۵۸ میلی‌متر" />
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/checkCut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="بریدن خودکار کاغذ بعد از چاپ" />
+
+            <Button
+                android:id="@+id/btnTestPrint"
+                style="@style/ButtonLight"
+                android:text="چاپ برگه تست" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="0dp"
+                android:text="رمز جدید تنظیمات (حداقل ۴ رقم؛ خالی = بدون تغییر)" />
+
+            <EditText
+                android:id="@+id/inputPin"
+                style="@style/Input"
+                android:importantForAutofill="no"
+                android:inputType="numberPassword"
+                android:textDirection="ltr" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            style="@style/ButtonMain"
+            android:layout_marginTop="12dp"
+            android:text="ذخیره" />
+
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/ButtonLight"
+            android:text="بازگشت به صفحه چاپ" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- سربرگ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title"
+                    android:textColor="@color/navy"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDevice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/btn_light"
+                android:contentDescription="تنظیمات"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:text="در حال بررسی اتصال…"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="0dp"
+                android:text="کد کوپن" />
+
+            <EditText
+                android:id="@+id/inputCode"
+                style="@style/Input"
+                android:gravity="center"
+                android:hint="@string/code_hint"
+                android:imeOptions="actionGo"
+                android:importantForAutofill="no"
+                android:layoutDirection="ltr"
+                android:maxLength="64"
+                android:singleLine="true"
+                android:textDirection="ltr"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/mobileRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Label"
+                    android:text="شماره موبایل مشتری" />
+
+                <EditText
+                    android:id="@+id/inputMobile"
+                    style="@style/Input"
+                    android:gravity="center"
+                    android:hint="@string/mobile_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="phone"
+                    android:maxLength="15"
+                    android:textDirection="ltr" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPrint"
+                style="@style/ButtonMain"
+                android:layout_marginTop="18dp"
+                android:text="@string/print" />
+
+            <TextView
+                android:id="@+id/txtMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="@string/hint_enter_code"
+                android:textColor="@color/muted"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <!-- پیش‌نمایش برگه چاپی -->
+        <ImageView
+            android:id="@+id/imgPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:adjustViewBounds="true"
+            android:background="@color/white"
+            android:contentDescription="پیش‌نمایش کوپن"
+            android:maxHeight="520dp"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
