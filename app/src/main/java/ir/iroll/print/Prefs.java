@@ -14,6 +14,9 @@ public class Prefs {
     public static final String CONN_COM = "com";
     public static final String CONN_USB = "usb";
 
+    /** آدرس پیش‌فرض سرور آیرول */
+    public static final String DEFAULT_SERVER = "https://i-roll.co";
+
     private final SharedPreferences sp;
 
     public Prefs(Context context) {
@@ -21,7 +24,7 @@ public class Prefs {
     }
 
     public String serverUrl() {
-        return sp.getString("server_url", "");
+        return sp.getString("server_url", DEFAULT_SERVER);
     }
 
     public String token() {
@@ -60,6 +63,13 @@ public class Prefs {
 
     public void save(String serverUrl, String token, String connection, String comPort, int baud, int paperWidth, boolean cut) {
         String url = serverUrl.trim();
+        if (url.isEmpty()) {
+            url = DEFAULT_SERVER;
+        }
+        // اگر فقط دامنه وارد شد، https اضافه شود
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+            url = "https://" + url;
+        }
         while (url.endsWith("/")) {
             url = url.substring(0, url.length() - 1);
         }
