@@ -29,7 +29,7 @@
             <EditText
                 android:id="@+id/inputServer"
                 style="@style/Input"
-                android:hint="https://example.com"
+                android:hint="https://i-roll.co"
                 android:importantForAutofill="no"
                 android:inputType="textUri"
                 android:textDirection="ltr" />
